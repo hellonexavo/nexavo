@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-28T20:06:44.779119+00:00",
+  "checked_at_utc": "2026-11-29T07:29:58.962342+00:00",
   "source": "https://make.fun/api/competitions",
   "open_free_entry_count": 1,
   "bounties": [
@@ -9,7 +9,7 @@
       "slug": "token-radar-01",
       "deadline": "2026-12-14T10:00:00.000Z",
       "prize_pool_usdc": 1325,
-      "submissions": 38679,
+      "submissions": 39501,
       "prerequisites_url": "https://make.fun/api/competitions/token-radar-01/requirements",
       "status": "OPEN_UNVERIFIED_PREREQUISITES"
     }
