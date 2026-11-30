@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StudioFrame, ProjectCTA } from "../components/StudioFrame";
 import { services, priceNote } from "../lib/services";
+import { auditPath, auditPriceLabel } from "../lib/website-audit";
 import s from "../studio.module.css";
 export const metadata = {
   title: "Websites, CRM, Automation & Content Services | YY Builds",
@@ -34,6 +35,16 @@ export default function Services() {
         </section>
         <section className={s.sectionTight}>
           <div className={s.serviceGrid}>
+            <article className={s.serviceCard} id="website-audit">
+              <div className={s.serviceTop}><span>Self-serve website check</span><span aria-hidden="true">↗</span></div>
+              <h2>Website Audit</h2>
+              <p>Check a page for broken links, errors, mobile setup and slow responses.</p>
+              <small>Free scan summary. One-time payment to open the report and fixes.</small>
+              <div className={s.serviceBottom}>
+                <strong>{auditPriceLabel}</strong>
+                <Link href={auditPath}>Open Website Audit <span aria-hidden="true">↗</span></Link>
+              </div>
+            </article>
             {services.map((service) => (
               <article
                 className={s.serviceCard}

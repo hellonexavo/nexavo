@@ -1,4 +1,7 @@
 const PAYPAL_SANDBOX_BASE = "https://api-m.sandbox.paypal.com";
+const PAYPAL_LIVE_BASE = "https://api-m.paypal.com";
+
+type Credentials = { clientId: string; clientSecret: string };
 
 type PayPalErrorBody = {
   message?: string;
@@ -17,10 +20,9 @@ function getCredentials() {
   return { clientId, clientSecret };
 }
 
-async function getAccessToken() {
-  const { clientId, clientSecret } = getCredentials();
+async function getAccessToken(base: string, { clientId, clientSecret }: Credentials, signal?: AbortSignal | null) {
   const credentials = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
-  const response = await fetch(`${PAYPAL_SANDBOX_BASE}/v1/oauth2/token`, {
+  const response = await fetch(`${base}/v1/oauth2/token`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -29,6 +31,7 @@ async function getAccessToken() {
     },
     body: "grant_type=client_credentials",
     cache: "no-store",
+    signal,
   });
 
   const data = await response.json() as { access_token?: string } & PayPalErrorBody;
@@ -37,8 +40,18 @@ async function getAccessToken() {
 }
 
 export async function paypalRequest<T>(path: string, init: RequestInit = {}) {
-  const accessToken = await getAccessToken();
-  const response = await fetch(`${PAYPAL_SANDBOX_BASE}${path}`, {
+  return paypalRequestForMode<T>("sandbox", getCredentials(), path, init);
+}
+
+export async function paypalRequestForMode<T>(
+  mode: "sandbox" | "live",
+  credentials: Credentials,
+  path: string,
+  init: RequestInit = {},
+) {
+  const base = mode === "live" ? PAYPAL_LIVE_BASE : PAYPAL_SANDBOX_BASE;
+  const accessToken = await getAccessToken(base, credentials, init.signal);
+  const response = await fetch(`${base}${path}`, {
     ...init,
     headers: {
       Accept: "application/json",

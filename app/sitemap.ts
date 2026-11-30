@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "./lib/seo";
+import { auditPath } from "./lib/website-audit";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(["uk","pl","en","nl"] as const).flatMap(locale => ["","services","pricing","investors","about","contact","demos","portfolio"].map(section => ({url: `${siteUrl}/${locale}${section ? "/"+section : ""}`,lastModified,changeFrequency:"monthly" as const,priority:0.75}))),
     ...["services", "pricing", "portfolio", "contact", "about", "demos"].map(path => ({ url: `${siteUrl}/${path}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${siteUrl}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl + auditPath, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/checkout`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/booking`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/booking-template`, lastModified, changeFrequency: "weekly", priority: 0.9 },

@@ -6,6 +6,7 @@ import StudioWork from "./components/StudioWork";
 import StudioVideos from "./components/StudioVideos";
 import s from "./studio.module.css";
 import { services } from "./lib/services";
+import { auditPath, auditPriceLabel } from "./lib/website-audit";
 
 const starterOfferIds = ["fixes", "crm", "landing"];
 const starterOffers = services.filter((service) => starterOfferIds.includes(service.id));
@@ -207,6 +208,8 @@ export default function Home() {
           </div>
           <div className={s.solutionsFoot}>
             <p>
+              <Link href={auditPath}>Website Audit {auditPriceLabel}</Link>
+              {" · "}
               {starterOffers.map((service, index) => (
                 <span key={service.id}>
                   {index > 0 && " · "}

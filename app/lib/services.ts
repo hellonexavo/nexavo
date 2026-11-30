@@ -118,5 +118,5 @@ export const services = [
   },
 ];
 export const priceNote =
-  "Starting estimates only. Final scope, schedule, applicable taxes, hosting and third-party fees are confirmed in a written quote before work begins. No payment is taken on this website.";
+  "For quoted projects, the final scope, schedule, applicable taxes, hosting and third-party fees are confirmed in writing before work begins.";
 export const projectEmail = "yybuilds.contact@gmail.com";

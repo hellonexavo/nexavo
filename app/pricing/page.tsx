@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StudioFrame, ProjectCTA } from "../components/StudioFrame";
 import { services, priceNote } from "../lib/services";
+import { auditPath, auditPriceLabel } from "../lib/website-audit";
 import s from "../studio.module.css";
 export const metadata = {
   title: "Starting Prices & Project Quotes | YY Builds",
@@ -29,6 +30,15 @@ export default function Pricing() {
       <section className={`${s.section} ${s.light}`}>
         <div className={s.wrap}>
           <div className={s.pricingList}>
+            <div className={s.priceRow}>
+              <span aria-hidden="true">↗</span>
+              <div>
+                <h2>Website Audit</h2>
+                <p>Free scan summary for one public page. One payment unlocks your report.</p>
+              </div>
+              <strong>{auditPriceLabel}</strong>
+              <Link href={auditPath}>View audit <span aria-hidden="true">↗</span></Link>
+            </div>
             {services.map((service) => (
               <div className={s.priceRow} key={service.id}>
                 <span>{service.number}</span>
