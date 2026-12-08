@@ -9,7 +9,6 @@ const links = [
   ["Work", "/portfolio"],
   ["Company & investors", "/investors"],
   ["Live demos", "/demos"],
-  ["Pricing", "/pricing"],
   ["About", "/about"],
 ];
 export default function StudioHeader() {
@@ -50,7 +49,7 @@ export default function StudioHeader() {
             <Link href={`/nl${section}`} lang="nl" title="Nederlands">NL</Link>
           </nav>
           <Link className={s.smallButton} href="/contact">
-            Let’s talk <StudioArrow />
+            Contact <StudioArrow />
           </Link>
           <button
             className={s.menuButton}
