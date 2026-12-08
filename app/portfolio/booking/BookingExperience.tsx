@@ -1,4 +1,5 @@
 "use client";
+import StudioEdition from "@/app/components/StudioEdition";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -31,6 +32,7 @@ export default function BookingExperience({ currentYear }: { currentYear: number
 
   return <div className="studio-demo min-h-screen overflow-hidden bg-[#09090c] text-white selection:bg-violet-300 selection:text-[#09090c]">
     <a href="#main" className="studio-skip">Skip to main content</a>
+    <StudioEdition label="Booking concept" showcase />
     <div className="studio-demo-bar"><span>Interactive demo</span> Fictional studio, specialists, reviews, and availability · No real appointment or payment is created</div>
     <header className="studio-header"><div className="studio-shell studio-header-inner"><button type="button" onClick={() => showView("customer")} className="studio-brand" aria-label="YY Studio booking demo home"><span>YS</span><strong>YY Studio<small>Premium booking demo</small></strong></button><nav aria-label="Demo navigation"><button type="button" aria-pressed={view === "customer"} onClick={() => showView("customer")}>Customer experience</button><button type="button" aria-pressed={view === "dashboard"} onClick={() => showView("dashboard")}>Owner preview</button></nav><Link href="/" className="studio-home-link">YY Builds <span>↗</span></Link></div></header>
     <div id="main">{view === "customer" ? <><BookingFlow onConfirm={(booking) => setBookings((current) => [booking, ...current])} onDashboard={() => showView("dashboard")} /><StudioContent /></> : <OwnerDashboard bookings={bookings} filter={filter} onFilter={setFilter} onStatus={updateStatus} onReset={() => { setBookings(sampleBookings); setFilter("All"); }} />}</div>

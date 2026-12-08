@@ -1,3 +1,4 @@
+import StudioEdition from "@/app/components/StudioEdition";
 import Image from "next/image";
 import Link from "next/link";
 import teamHero from "../../../public/novadent/team-hero.png";
@@ -100,7 +101,7 @@ const hours = [
 
 export default function NovaDentPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f7fbfc] text-slate-950">
+    <main className="min-h-screen overflow-hidden bg-[#f7fbfc] text-slate-950"><StudioEdition label="Dental website concept" showcase />
       <a
         href="#main-content"
         className="sr-only z-[100] rounded-full bg-slate-950 px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

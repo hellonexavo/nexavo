@@ -194,3 +194,13 @@
   .metrics > div, .findings li { background: transparent; break-inside: avoid; }
   .review, .confirmed { color: #222; }
 }
+
+.page { --audit-muted: var(--yy-muted); --audit-border: var(--yy-line); }
+.widget {
+  border-radius: 12px; background: var(--yy-panel); box-shadow: var(--yy-shadow);
+}
+.widgetBar {
+  background: var(--yy-elevated); font-family: var(--yy-mono);
+}
+.input { background: var(--yy-ink); font-size: 16px; }
+.widget button.primary:hover:enabled { background: var(--yy-accent-hover); }

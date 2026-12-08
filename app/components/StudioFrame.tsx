@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StudioArrow from "./StudioArrow";
 import type { ReactNode } from "react";
 import StudioHeader from "./StudioHeader";
 import s from "../studio.module.css";
@@ -103,7 +104,7 @@ export function ProjectCTA() {
               We’ll work out a useful next step.
             </p>
             <Link className={s.button} href="/contact">
-              Tell me about your project <span aria-hidden="true">↗</span>
+              Tell me about your project <StudioArrow />
             </Link>
           </div>
         </div>

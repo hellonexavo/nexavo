@@ -1,3 +1,4 @@
+import StudioEdition from "@/app/components/StudioEdition";
 import Link from "next/link";
 import { createPageMetadata } from "@/app/lib/seo";
 
@@ -48,22 +49,22 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <main className="min-h-screen bg-[#fbfbfe] text-slate-950">
+    <main className="yy-product-page min-h-screen bg-[var(--yy-paper)] text-slate-950"><StudioEdition label="Recommended tools" />
       <section className="px-5 py-10 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-3" aria-label="YY Builds home">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-950 text-sm font-bold text-white">YY</span>
+              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#19362b] text-sm font-bold text-white">YY</span>
               <span>
                 <span className="block font-semibold">YY Builds</span>
                 <span className="text-[11px] text-slate-500">Websites • AI • Automation</span>
               </span>
             </Link>
-            <Link href="/checkout" className="rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Start a project ↗</Link>
+            <Link href="/checkout" className="rounded-full bg-[#19362b] px-5 py-3 text-sm font-semibold text-white">Start a project ↗</Link>
           </div>
 
           <div className="mx-auto mt-20 max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700">YY Builds toolkit</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#355f49]">YY Builds toolkit</p>
             <h1 className="mt-5 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">Tools worth considering before you add more complexity.</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">This is a focused shortlist for small businesses building a website, store, SEO workflow or automation system. The right tool depends on the problem, not the hype.</p>
           </div>
@@ -73,7 +74,7 @@ export default function ToolsPage() {
               <article key={tool.name} className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-700">{tool.category}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#355f49]">{tool.category}</p>
                     <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">{tool.name}</h2>
                   </div>
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Recommended</span>
@@ -87,8 +88,8 @@ export default function ToolsPage() {
             ))}
           </div>
 
-          <div className="mt-10 rounded-[28px] bg-slate-950 p-7 text-white sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Need help choosing?</p>
+          <div className="mt-10 rounded-[28px] bg-[#19362b] p-7 text-white sm:p-9">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d7f685]">Need help choosing?</p>
             <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <h2 className="text-3xl font-semibold tracking-[-0.04em]">Choose the business result first.</h2>

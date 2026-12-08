@@ -1,3 +1,4 @@
+import StudioEdition from "@/app/components/StudioEdition";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { clinicBasePath, clinicEmail, clinicEmailHref, navigation } from "../data";
 
@@ -14,5 +15,5 @@ export function ClinicFooter() {
 }
 
 export function ClinicPage({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <main className={`min-h-screen overflow-hidden bg-[#f7f5ef] text-[#17332e] ${className}`}><div className="bg-[#173f39] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">Concept project · Fictieve praktijk · Geen echte zorgverlener</div><ClinicHeader />{children}<ClinicFooter /></main>;
+  return <main className={`min-h-screen overflow-hidden bg-[#f7f5ef] text-[#17332e] ${className}`}><StudioEdition label="Clinic website concept" showcase /><div className="bg-[#173f39] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">Concept project · Fictieve praktijk · Geen echte zorgverlener</div><ClinicHeader />{children}<ClinicFooter /></main>;
 }

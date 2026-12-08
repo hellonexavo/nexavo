@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import StudioArrow from "./StudioArrow";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import s from "../studio.module.css";
 const links = [
@@ -12,6 +14,8 @@ const links = [
 ];
 export default function StudioHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const section = [...links, ["Contact", "/contact"]].some(([, href]) => pathname === href) ? pathname : "";
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function escape(event: KeyboardEvent) {
@@ -32,7 +36,7 @@ export default function StudioHeader() {
         </Link>
         <nav className={s.desktopNav} aria-label="Main navigation">
           {links.map(([name, href]) => (
-            <Link key={href} href={href}>
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
               {name}
               {name === "Live demos" && <span className={s.navDot} />}
             </Link>
@@ -40,13 +44,13 @@ export default function StudioHeader() {
         </nav>
         <div className={s.headerActions}>
           <nav aria-label="Language" className={s.languageLinks}>
-            <Link href="/uk" lang="uk" title="Українська">UA</Link>
-            <Link href="/pl" lang="pl" title="Polski">PL</Link>
-            <Link href="/en" lang="en" title="English">EN</Link>
-            <Link href="/nl" lang="nl" title="Nederlands">NL</Link>
+            <Link href={`/uk${section}`} lang="uk" title="Українська">UA</Link>
+            <Link href={`/pl${section}`} lang="pl" title="Polski">PL</Link>
+            <Link href={`/en${section}`} lang="en" title="English">EN</Link>
+            <Link href={`/nl${section}`} lang="nl" title="Nederlands">NL</Link>
           </nav>
           <Link className={s.smallButton} href="/contact">
-            Let’s talk <span aria-hidden="true">↗</span>
+            Let’s talk <StudioArrow />
           </Link>
           <button
             className={s.menuButton}
@@ -67,9 +71,9 @@ export default function StudioHeader() {
         >
           {[...links, ["Contact", "/contact"], ["Tools", "/tools"]].map(
             ([name, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)}>
+              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
                 {name}
-                <span aria-hidden="true">↗</span>
+                <StudioArrow />
               </Link>
             ),
           )}

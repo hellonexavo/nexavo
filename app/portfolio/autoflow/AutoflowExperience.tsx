@@ -1,4 +1,5 @@
 "use client";
+import StudioEdition from "@/app/components/StudioEdition";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -91,6 +92,7 @@ export default function AutoflowExperience() {
 
   return (
     <main id="top" className="min-h-screen overflow-hidden bg-[#0a0d10] text-[#f4f7f8] selection:bg-[#d8ff3e] selection:text-black">
+      <StudioEdition label="Automotive concept" showcase />
       <div className="bg-[#d8ff3e] px-5 py-2 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[#101410]">Concept project · Service plans and bookings are demonstrations unless submitted through the enquiry form</div>
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0d10]/92 backdrop-blur-xl">

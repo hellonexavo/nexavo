@@ -1,4 +1,5 @@
 "use client";
+import StudioEdition from "@/app/components/StudioEdition";
 
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
@@ -98,6 +99,7 @@ export default function MaisonExperience() {
 
   return (
     <main className="min-h-screen bg-[#f4ecdd] text-[#2a1b14] selection:bg-[#9c3f2a] selection:text-white">
+      <StudioEdition label="Hospitality concept" showcase />
       <div className="bg-[#40251c] px-5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f3d5b5]">Concept project · Ordering, payments, and reservations are demonstrations only</div>
 
       <header className="sticky top-0 z-50 border-b border-[#40251c]/10 bg-[#f4ecdd]/95 backdrop-blur-xl">

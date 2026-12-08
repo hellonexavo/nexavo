@@ -1,0 +1,80 @@
+/* YY Builds visual identity. Showcase brands keep their own palettes. */
+:root {
+  --yy-ink: #0c1716;
+  --yy-panel: #142422;
+  --yy-elevated: #1b302c;
+  --yy-paper: #f3f5ed;
+  --yy-surface: #fcfdf7;
+  --yy-accent: #d7f685;
+  --yy-accent-hover: #e6fbb4;
+  --yy-text: #f7faf1;
+  --yy-muted: #b6c8be;
+  --yy-dark-text: #182b25;
+  --yy-dark-muted: #52665b;
+  --yy-line: #b3d4c336;
+  --yy-light-line: #233f2d30;
+  --yy-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --yy-grid:
+    linear-gradient(#a3c4ad13 1px, transparent 1px),
+    linear-gradient(90deg, #a3c4ad13 1px, transparent 1px);
+  --yy-shadow: 0 22px 65px #081e1333;
+}
+body { min-width: 0; --yy-mono: var(--font-geist-mono, ui-monospace), SFMono-Regular, Consolas, monospace; }
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #477a66;
+  outline-offset: 3px;
+}
+:where(main h1) { text-wrap: balance; overflow-wrap: break-word; }
+
+/* An understated studio masthead for standalone products and portfolio demos. */
+.yy-edition {
+  position: relative;
+  z-index: 1;
+  background: var(--yy-ink);
+  color: var(--yy-muted);
+  border-bottom: 1px solid var(--yy-line);
+  font: 500 .69rem/1.35 var(--yy-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.yy-edition-inner {
+  width: min(94%, 84rem);
+  margin-inline: auto;
+  min-height: 2.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding-block: .22rem;
+}
+.yy-edition a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  gap: .55rem;
+  color: var(--yy-text);
+}
+.yy-edition a:hover { color: var(--yy-accent); }
+.yy-edition a:focus-visible { outline-color: var(--yy-accent); }
+.yy-edition a > span { color: var(--yy-accent); }
+.yy-edition-tag { text-align: end; }
+.yy-product-page { --yy-product-surface: var(--yy-paper); }
+@media (max-width: 480px) {
+  .yy-edition { font-size: .58rem; letter-spacing: .04em; }
+  .yy-edition-inner { width: calc(100% - 1.65rem); column-gap: .5rem; }
+}
+.yy-product-page h1, .yy-receipt h1 { font-weight: 650; }
+.yy-product-page section :where(article, aside) { border-radius: 12px; }
+.yy-product-page section :where(a, button):focus-visible { outline-offset: 4px; }
+.yy-product-page > :is(header,section) { border-color: var(--yy-light-line); }
+.yy-receipt, .checkout-page {
+  background: radial-gradient(ellipse at 86% 20%, #294840, transparent 62%), var(--yy-ink);
+}
+.checkout-page .premium-field, .checkout-page .premium-select {
+  background-color: var(--yy-panel); border-color: #74948786; border-radius: 8px;
+}
+.checkout-page :is(.premium-field, .premium-select):focus-visible {
+  border-color: var(--yy-accent); box-shadow: 0 0 0 3px #d7f68535;
+}
+.checkout-page .premium-field::placeholder { color: #a4b8ad; }

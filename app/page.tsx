@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StudioArrow from "./components/StudioArrow";
 import YYAssistant from "./components/YYAssistant";
 import OperationsDemo from "./components/OperationsDemo";
 import { StudioFrame, ProjectCTA } from "./components/StudioFrame";
@@ -31,7 +32,6 @@ export default function Home() {
             <div className={s.heroCopy}>
               <h1>
                 Websites, enquiry forms and online booking
-                <br />
                 <em>for small businesses.</em>
               </h1>
               <p>
@@ -41,7 +41,7 @@ export default function Home() {
               </p>
               <div className={s.actions}>
                 <Link className={s.button} href="/contact">
-                  Request a quote <span aria-hidden="true">↗</span>
+                  Request a quote <StudioArrow />
                 </Link>
                 <a className={s.inlineLink} href="#live-demo">
                   See a working demo <span aria-hidden="true">↓</span>
@@ -56,6 +56,9 @@ export default function Home() {
               className={s.heroVisual}
               aria-label="Open the interactive ServiceFlow demonstration"
             >
+              <div className={s.visualIndex} aria-hidden="true">
+                <span>YY / Interactive systems</span><span>01 / ServiceFlow</span>
+              </div>
               <div className={s.miniApp}>
                 <div className={s.miniTop}>
                   <div className={s.miniBrand}>
@@ -117,7 +120,7 @@ export default function Home() {
                 </div>
               </div>
               <div className={s.floatingLabel}>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true"><StudioArrow /></span>
                 <div>
                   <strong>From first enquiry to finished job.</strong>
                   <small>Explore how your workflow could look</small>
