@@ -23,7 +23,6 @@ export function StudioFooter() {
             <Link href="/services">Services</Link>
             <Link href="/portfolio">Portfolio</Link>
             <Link href="/demos">Live demos</Link>
-            <Link href="/pricing">Pricing</Link>
             <Link href="/investors">Company & investors</Link>
           </nav>
           <nav aria-label="Resources">
